@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Personal settings and data (created on first run)
+config.json
+library.json
+jobs/
+out/
+streams/
+clips/
+*_work/
+
+# Backups and media
+*.bak*
+*.mp4
+*.mkv
+*.ts
+*.wav
+*.m4a
+
+# macOS
+.DS_Store
