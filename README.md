@@ -1,15 +1,22 @@
 # Stream to Shorts Studio
 
-**Turn long streams into ready-to-post vertical Shorts — locally, free, no watermarks.**
+**Turn long streams and finished videos into ready-to-post vertical Shorts — locally, free, no watermarks.**
 
 English · [Русский](README.ru.md)
 
-Paste a Twitch or YouTube link (or follow a stream live), and the Studio finds the best moments by
-chat spikes, voice and loudness, transcribes them, follows the action with the camera, places the
+Paste a Twitch or YouTube link — a live stream, a past stream or an already edited video — and the Studio
+finds the best moments (chat spikes, voice and loudness for streams; replays, comment timestamps and the
+transcript for edited videos), transcribes them, follows the action with the camera, places the
 streamer's webcam, writes a hook and a title with a local LLM, and renders 1080×1920 clips with
 karaoke subtitles, a hook stamp, an outro and a reel cover.
 
 Everything runs on your Mac: ffmpeg + Whisper (MLX) + Ollama. No accounts, no API keys, no cloud.
+
+## See it in action
+
+<a href="docs/screenshots/studio-promo.mp4"><img src="docs/screenshots/studio-promo-poster.jpg" width="240" alt="Watch the 73-second promo"></a>
+
+▶ [Watch the 73-second promo video](docs/screenshots/studio-promo.mp4) — made about this Studio.
 
 ![Studio](docs/screenshots/studio-main.png)
 
@@ -18,6 +25,7 @@ Everything runs on your Mac: ffmpeg + Whisper (MLX) + Ollama. No accounts, no AP
 - **Studio in the browser** (`http://localhost:8765`): Twitch and YouTube tabs, a list of streamers and their videos.
 - **Live mode (Twitch):** records the stream in 10-second chunks, reads chat, listens to the audio and cuts moments on its own. Press `M` to mark a moment by hand.
 - **Past streams (VODs):** downloads only audio and chat first, finds spikes, then downloads just the chosen pieces.
+- **Finished videos, not only streams:** paste any edited YouTube video (no live chat) — the Studio switches to edited mode on its own: it reads the "Most replayed" heatmap, timestamps in comments and the transcript, and snaps clip edges to the editor's own cuts so a clip never starts mid-shot. Local video files work from the command line.
 - **Viewer clips as a signal:** moments that the stream's own viewers clipped on Twitch get a boost.
 - **Smart layout:** finds the webcam automatically. Streamer as a band on top, or a small face in a corner for green-screen streamers, or clean full-screen gameplay. The crop follows the player smoothly.
 - **Hooks and titles** written by a local model (Ollama, `qwen2.5:7b`), tied to what actually happens in the clip, never repeated. Falls back to built-in templates if Ollama is off.
@@ -61,7 +69,7 @@ Stop the Studio with `Ctrl+C` in the Terminal.
 1. Open the **Twitch** or **YouTube** tab and press **+ Add** to add a streamer (display name + channel).
 2. Choose a mode on the streamer's page:
    - **● Watch the stream** (Twitch, live) — moments appear on the right already styled, with a preview.
-   - **✂ Find moments automatically** — paste a link to a past stream.
+   - **✂ Find moments automatically** — paste a link to a past stream or to any finished YouTube video (edited videos are detected automatically).
    - **Mark by hand** — `I` start, `O` end, `Enter` add a clip, space pause, arrows seek.
 3. Fix the hook or the title if you like, nudge the edges with ±1 s.
 4. Press **▶ Render** on a clip or **Render all new**.

@@ -1,6 +1,7 @@
 # AGENTS.md — instructions for AI coding agents (Claude Code, Codex, others)
 
 This file tells an agent how to install, run, check and change **Stream to Shorts Studio**.
+It cuts Shorts from live streams, past streams (VODs) and finished edited videos (e.g. YouTube uploads).
 Talk to the user in their language. Ask before anything that costs money or deletes their files.
 
 ## 1. Install
@@ -31,7 +32,8 @@ The first transcription downloads the Whisper model (~1.6 GB) — warn the user 
 ### Smoke test
 1. `source .venv/bin/activate && python -c "import er_clip, er_live, er_edited, er_cache, er_trends, er_twitch"`
 2. Start the Studio, open `http://localhost:8765`, check that the Twitch / YouTube tabs render.
-3. Optional real test: add any streamer, paste a short past-stream link, press "Find moments automatically",
+3. Optional edited-video test: on the YouTube tab add any channel, paste a link to a normal (non-stream) video and press "Find moments" — the status should say it is reading replays and comments.
+4. Optional real test: add any streamer, paste a short past-stream link, press "Find moments automatically",
    render one clip, check the `.mp4` and `_cover.jpg` appear in `clips_dir/<Streamer>/<date>/`.
 
 ## 3. Map of the code
@@ -40,7 +42,7 @@ The first transcription downloads the Whisper model (~1.6 GB) — warn the user 
 | --- | --- |
 | `er_clip.py` | CLI entry point and core: download, transcribe, find moments, layout/camera, render, covers, outro, the Studio HTTP server (`studio()`) |
 | `er_live.py` | live Twitch / YouTube watcher: records chunks, reads chat, detects spikes, writes hooks with Ollama |
-| `er_edited.py` | already-edited videos (e.g. YouTube uploads): scene cuts, two-stage hook writing |
+| `er_edited.py` | finished edited videos (YouTube uploads without live chat): "Most replayed" heatmap, comment timestamps, transcript rated by the local model, clip edges snapped to the editor's cuts. Turned on automatically in `er_live.py` when a YouTube link has almost no chat (`edited_mode`, default true) |
 | `er_cache.py` | shared cache of downloaded pieces of a stream |
 | `er_twitch.py` | Twitch viewer clips used as a moment signal (public web Client-ID, no login) |
 | `er_trends.py` | Trends tab: search suggestions, Reddit, hot Shorts (`SEEDS` = topics) |

@@ -8,6 +8,7 @@ First public release.
 - Webcam / green-screen / no-cam layouts, smooth action-following camera (YOLOv8n).
 - Local hooks and titles with Ollama, template fallback.
 - Karaoke subtitles, punch-in zooms, outro, Reels covers, per-streamer / per-date folders.
+- Finished edited videos (YouTube uploads): replays heatmap, comment timestamps, cuts-aware edges.
 - Trends tab.
 - One-command installer, agent instructions (AGENTS.md / CLAUDE.md), configurable branding.
 - ffmpeg never reads the keyboard (`-nostdin`), so renders can't hang.

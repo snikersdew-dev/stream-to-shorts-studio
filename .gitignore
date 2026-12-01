@@ -16,6 +16,7 @@ clips/
 # Backups and media
 *.bak*
 *.mp4
+!docs/screenshots/*.mp4
 *.mkv
 *.ts
 *.wav

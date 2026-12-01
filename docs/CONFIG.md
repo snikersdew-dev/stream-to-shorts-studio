@@ -87,3 +87,7 @@
 | `encoder` | `auto` | auto = hardware (VideoToolbox) on Mac, x264 = software |
 | `faster_whisper_model` | `small` | Model for non-Apple-Silicon machines |
 | `hook_llm` | `ollama` | Hook writer; anything else = templates |
+| `edited_mode` | `true` | Finished YouTube videos without chat switch to edited mode automatically |
+| `edited_before`, `edited_after` | `12`, `18` | Seconds before / after a moment in edited videos |
+| `edited_max_comments` | `600` | How many comments to read for timestamps |
+| `edited_llm_mode` | `two_stage` | How the local model rates the transcript (`two_stage` or single pass) |
